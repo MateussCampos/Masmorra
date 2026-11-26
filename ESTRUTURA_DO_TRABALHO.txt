@@ -1,0 +1,152 @@
+ESTRUTURA DO TRABALHO - JOGO MASMORRA
+====================================
+
+1. DESCRICAO
+------------
+Este projeto e um jogo de masmorra desenvolvido em Java com interface Swing.
+Ele esta organizado em codigo-fonte, imagens, bibliotecas e arquivos compilados.
+O projeto utiliza mapas representados por matrizes de caracteres e uma estrutura
+de dados deque duplamente encadeada.
+
+
+2. ESTRUTURA DE DIRETORIOS
+--------------------------
+
+Masmorra/
+|-- README.md
+|-- ESTRUTURA_DO_TRABALHO.txt
+|-- bin/
+|   |-- App.class
+|   |-- Gui.class
+|   |-- components/
+|   |   |-- entidades/
+|   |   |   |-- blocos/
+|   |   |   |   `-- Bloco.class
+|   |   |   `-- mobs/
+|   |   |       |-- Criatura.class
+|   |   |       `-- Jogador.class
+|   |   `-- masmorra/
+|   |       |-- Piso01.class
+|   |       `-- SaladoChefe.class
+|   |-- estruturas/
+|   |   |-- Deque.class
+|   |   `-- Node.class
+|   `-- imgs/
+|       `-- piso.png
+|-- lib/
+|-- src/
+|   |-- App.java
+|   |-- Gui.java
+|   |-- components/
+|   |   |-- entidades/
+|   |   |   |-- blocos/
+|   |   |   |   `-- Bloco.java
+|   |   |   `-- mobs/
+|   |   |       |-- Criatura.java
+|   |   |       `-- Jogador.java
+|   |   `-- masmorra/
+|   |       |-- Piso01.java
+|   |       `-- SaladoChefe.java
+|   |-- estruturas/
+|   |   |-- Deque.java
+|   |   `-- Node.java
+|   `-- imgs/
+|       |-- piso.png
+|       |-- piso01.png
+|       `-- saladochefe.png
+
+
+3. RESPONSABILIDADE DOS DIRETORIOS
+----------------------------------
+
+src/
+Contem todo o codigo-fonte Java do projeto.
+
+src/App.java
+Classe principal. Inicializa a interface grafica por meio de SwingUtilities.
+
+src/Gui.java
+Responsavel pela janela principal da aplicacao, tamanho, layout e exibicao
+do mapa Piso01 no console durante a inicializacao.
+
+src/components/masmorra/
+Contem as classes que representam os pisos e mapas da masmorra.
+
+src/components/entidades/
+Contem as entidades do jogo, separadas em blocos e criaturas (mobs).
+
+src/estruturas/
+Contem a estrutura de dados usada pelo projeto.
+
+src/imgs/
+Contem os sprites e imagens dos pisos e da sala do chefe.
+
+bin/
+Contem os arquivos compilados (.class) gerados pelo projeto Java.
+
+lib/
+Espaco reservado para bibliotecas externas usadas pelo projeto.
+
+
+4. CLASSES PRINCIPAIS
+---------------------
+
+App
+Ponto de entrada da aplicacao.
+
+Gui
+Janela principal baseada em javax.swing.JFrame.
+
+Piso01
+Representa o primeiro piso da masmorra. Converte um conjunto de linhas em uma
+matriz char[][] por meio do metodo converterMapa().
+
+SaladoChefe
+Representa a sala final. O mapa contem a area do chefe e utiliza a legenda
+pratica P, E, #, ., M, T, C e B.
+
+Criatura
+Classe abstrata que guarda os dados comuns das criaturas: sprite, armadilha,
+vida, dano e posicao X/Y.
+
+Jogador
+Especializa Criatura e implementa movimentos nas direcoes W, S, A e D.
+Cada movimento so permite avancar para uma posicao representada por '.'.
+
+Bloco
+Representa uma celula do mapa e seus estados, como atravessavel, parede,
+cavavel, visivel e armadilha.
+
+Deque
+Fila dupla duplamente encadeada com operacoes addFirst, addLast, removeFirst,
+removeLast, peekFirst, peekLast, isEmpty e size.
+
+Node
+No utilizado pelo Deque. Guarda um valor inteiro e referencias para o no
+anterior e para o proximo no.
+
+
+5. LEGENDA DOS MAPAS
+--------------------
+
+P = jogador
+E = saida
+# = parede
+. = caminho livre
+M = monstro
+T = tesouro
+C = armadilha
+B = chefe
+
+
+6. IMAGENS DO PROJETO
+---------------------
+
+piso.png
+Imagem base do piso usada como referencia visual.
+
+piso01.png
+Representacao visual do primeiro piso da masmorra.
+
+saladochefe.png
+Representacao visual da sala do chefe.

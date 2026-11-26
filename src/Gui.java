@@ -1,7 +1,6 @@
+import components.masmorra.Piso01;
 import java.awt.GridLayout;
-import javax.swing.ImageIcon;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 
 /**
  * Gui
@@ -12,14 +11,18 @@ public class Gui extends JFrame {
         setSize(500, 500);
         setLayout(new GridLayout());
 
-        
-        JLabel templ ;
-        for (int i = 0; i < 10; i++) {
-            templ= new JLabel();
-            templ.setIcon(new ImageIcon(getClass().getResource("/imgs/piso.png")));
-            add(templ);
-            
+        Piso01 p = new Piso01();
+        char [][] piso = p.converterMapa();
+
+        for (int i = 0; i < piso.length; i++) {
+            System.out.println();
+            for (int j = 0; j < piso[i].length; j++) {
+                System.out.print(piso[i][j] + " ");
+              
+                
+            }
         }
+       
 
         setVisible(true);
     }
