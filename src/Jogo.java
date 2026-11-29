@@ -1,68 +1,69 @@
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Font;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 
 public class Jogo extends JFrame {
 
     CardLayout cardLayout = new CardLayout();
     JPanel painelCards = new JPanel(cardLayout);
 
-    private JPanel telaJogo = new JPanel(new BorderLayout());
-    private PainelInfoJogador info = new PainelInfoJogador();
+    private final JPanel telaJogo = new JPanel(new BorderLayout());
+
     public Jogo() {
-        setTitle("Masmorra");
+        setTitle("Crônicas da Masmorra: A Última Expedição");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1366, 768);
         setResizable(false);
         setLocationRelativeTo(null);
 
+        // Criação das telas
         TelaInicial telaInicial = new TelaInicial(this);
         Mapas mapas = new Mapas(this);
-        
 
+        // Adiciona as telas ao CardLayout
         painelCards.add(telaInicial, "inicial");
         painelCards.add(mapas, "mapas");
         painelCards.add(telaJogo, "jogo");
-    
-        
 
         add(painelCards);
-        setVisible(true);
 
+        setVisible(true);
     }
 
-    public void mostrarTelaInicial(){
+    // Exibe a tela inicial
+    public void mostrarTelaInicial() {
         cardLayout.show(painelCards, "inicial");
     }
-    public void mostrarSelecaoMapa(){
+
+    // Exibe a seleção de mapas
+    public void mostrarSelecaoMapa() {
         cardLayout.show(painelCards, "mapas");
     }
 
-    public void iniciarPartida(int numeroMapa){
+    // Inicia uma partida no mapa escolhido
+    public void iniciarPartida(int numeroMapa) {
+
+        // Limpa o conteúdo da partida anterior
         telaJogo.removeAll();
-        //Provisorio, apenas pra ver como vai ficar as informações do jogador
 
+        // Botão para voltar ao menu
+        JButton voltar = new JButton("Voltar ao menu");
 
-        JLabel placeholder = new JLabel("MAPA " + numeroMapa + " (aguardando Masmorra)", SwingConstants.CENTER);
-        placeholder.setFont(new Font("Monospaced", Font.BOLD, 24));
-        placeholder.setForeground(new Color(255, 235, 150));
-        JPanel centro = new JPanel(new BorderLayout());
-        centro.setBackground(Color.BLACK);
-        centro.add(placeholder, BorderLayout.CENTER);
+        voltar.addActionListener(e -> mostrarTelaInicial());
 
-        telaJogo.add(info, BorderLayout.NORTH);
-        telaJogo.add(centro, BorderLayout.CENTER);
+        telaJogo.add(voltar, BorderLayout.NORTH);
 
-        info.atualizar(100, 100, 0, "");   
+        // Cria o painel responsável pelo jogo
+        telaJogo.add(new PainelPartida(numeroMapa), BorderLayout.CENTER);
 
+        // Atualiza a interface
         telaJogo.revalidate();
         telaJogo.repaint();
+
+        // Exibe a tela do jogo
         cardLayout.show(painelCards, "jogo");
     }
 }
