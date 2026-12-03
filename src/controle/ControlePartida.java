@@ -77,6 +77,7 @@ public class ControlePartida {
         }
         char destino = mapa[novoY][novoX];
         if (destino == '#') { ultimaMensagem = "Há uma parede nesse caminho."; return false; }
+
         if (destino == 'M' || destino == 'B') {
             Monstro monstro = monstros[novoY][novoX];
             atacar(monstro);

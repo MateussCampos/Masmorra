@@ -6,7 +6,7 @@ public class Jogador extends Criatura {
     private int monstrosDerrotados;
 
     public Jogador() {
-        super(null, false, 0, 0, 0, 0);
+        super(null, false, 100, 1, 0, 0);
     }
 
     public void receberDano(int dano) {

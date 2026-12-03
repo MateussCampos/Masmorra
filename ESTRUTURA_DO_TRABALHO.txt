@@ -1,129 +1,157 @@
 ESTRUTURA DO TRABALHO - JOGO MASMORRA
-====================================
+=====================================
 
 1. DESCRICAO
 ------------
-Este projeto e um jogo de masmorra desenvolvido em Java com interface Swing.
-Ele esta organizado em codigo-fonte, imagens, bibliotecas e arquivos compilados.
-O projeto utiliza mapas representados por matrizes de caracteres e uma estrutura
-de dados deque duplamente encadeada.
+Crônicas da Masmorra: A Última Expedição é um jogo de exploração e combate
+desenvolvido em Java, com interface gráfica Swing. O jogador percorre mapas,
+enfrenta monstros, coleta itens e tenta alcançar a saída. A lógica da partida
+fica separada da interface e utiliza estruturas de dados implementadas no
+projeto.
 
 
-2. ESTRUTURA DE DIRETORIOS
---------------------------
+2. ESTRUTURA DE DIRETORIOS E ARQUIVOS
+-------------------------------------
 
 Masmorra/
-|-- README.md
+|-- .vscode/
+|   `-- settings.json
 |-- ESTRUTURA_DO_TRABALHO.txt
-|-- bin/
-|   |-- App.class
-|   |-- Gui.class
-|   |-- components/
-|   |   |-- entidades/
-|   |   |   |-- blocos/
-|   |   |   |   `-- Bloco.class
-|   |   |   `-- mobs/
-|   |   |       |-- Criatura.class
-|   |   |       `-- Jogador.class
-|   |   `-- masmorra/
-|   |       |-- Piso01.class
-|   |       `-- SaladoChefe.class
-|   |-- estruturas/
-|   |   |-- Deque.class
-|   |   `-- Node.class
-|   `-- imgs/
-|       `-- piso.png
+|-- README.md
 |-- lib/
-|-- src/
-|   |-- App.java
-|   |-- Gui.java
-|   |-- components/
-|   |   |-- entidades/
-|   |   |   |-- blocos/
-|   |   |   |   `-- Bloco.java
-|   |   |   `-- mobs/
-|   |   |       |-- Criatura.java
-|   |   |       `-- Jogador.java
-|   |   `-- masmorra/
-|   |       |-- Piso01.java
-|   |       `-- SaladoChefe.java
-|   |-- estruturas/
-|   |   |-- Deque.java
-|   |   `-- Node.java
-|   `-- imgs/
-|       |-- piso.png
-|       |-- piso01.png
-|       `-- saladochefe.png
+`-- src/
+    |-- App.java
+    |-- Jogo.java
+    |-- Mapas.java
+    |-- PainelInfoJogador.java
+    |-- PainelPartida.java
+    |-- Ranking.java
+    |-- TelaInicial.java
+    |-- components/
+    |   |-- entidades/
+    |   |   |-- blocos/
+    |   |   |   `-- Bloco.java
+    |   |   |-- mobs/
+    |   |   |   |-- Criatura.java
+    |   |   |   |-- Jogador.java
+    |   |   |   `-- Monstro.java
+    |   |   |-- masmorra/
+    |   |   |   |-- Piso01.java
+    |   |   |   `-- SaladoChefe.java
+    |   |   `-- sprites/
+    |-- controle/
+    |   `-- ControlePartida.java
+    |-- estruturas/
+    |   |-- Deque.java
+    |   |-- Fila.java
+    |   |-- HistoricoEventos.java
+    |   |-- Item.java
+    |   |-- ListaEncadeada.java
+    |   |-- Movimento.java
+    |   |-- NoItem.java
+    |   |-- NoMonstro.java
+    |   |-- NoMovimento.java
+    |   |-- Node.java
+    |   `-- Pilha.java
+    `-- imgs/
+        |-- nome.png
+        |-- piso.png
+        |-- piso01.png
+        |-- saladochefe.png
+        |-- TelaFundo.jpg
+        `-- tituloMapa.png
 
 
 3. RESPONSABILIDADE DOS DIRETORIOS
 ----------------------------------
 
-src/
-Contem todo o codigo-fonte Java do projeto.
-
-src/App.java
-Classe principal. Inicializa a interface grafica por meio de SwingUtilities.
-
-src/Gui.java
-Responsavel pela janela principal da aplicacao, tamanho, layout e exibicao
-do mapa Piso01 no console durante a inicializacao.
-
-src/components/masmorra/
-Contem as classes que representam os pisos e mapas da masmorra.
-
-src/components/entidades/
-Contem as entidades do jogo, separadas em blocos e criaturas (mobs).
-
-src/estruturas/
-Contem a estrutura de dados usada pelo projeto.
-
-src/imgs/
-Contem os sprites e imagens dos pisos e da sala do chefe.
-
-bin/
-Contem os arquivos compilados (.class) gerados pelo projeto Java.
+.vscode/
+Configuracoes locais do projeto no Visual Studio Code.
 
 lib/
-Espaco reservado para bibliotecas externas usadas pelo projeto.
+Diretorio reservado para bibliotecas externas.
+
+src/
+Codigo-fonte Java do jogo.
+
+src/components/entidades/
+Entidades do jogo: blocos do mapa e criaturas (jogador e monstros).
+
+src/components/masmorra/
+Definicao dos mapas jogaveis e conversao dos mapas para matrizes de caracteres.
+
+src/components/sprites/
+Diretorio reservado para componentes relacionados a sprites.
+
+src/controle/
+Regras e estado da partida: movimentacao, combates, itens, turnos dos monstros,
+historico de movimentos e condicoes de vitoria ou derrota.
+
+src/estruturas/
+Implementacoes das estruturas de dados usadas pelo jogo, incluindo fila, pilha,
+deque, lista encadeada, itens, movimentos e historico de eventos.
+
+src/imgs/
+Imagens usadas pela interface e pelos mapas.
 
 
-4. CLASSES PRINCIPAIS
----------------------
+4. CLASSES E ARQUIVOS PRINCIPAIS
+--------------------------------
 
 App
-Ponto de entrada da aplicacao.
+Ponto de entrada. Cria a janela do jogo na thread de eventos do Swing.
 
-Gui
-Janela principal baseada em javax.swing.JFrame.
+Jogo
+Janela principal e navegacao entre tela inicial, selecao de mapas e partida.
 
-Piso01
-Representa o primeiro piso da masmorra. Converte um conjunto de linhas em uma
-matriz char[][] por meio do metodo converterMapa().
+TelaInicial
+Painel da tela inicial e seus controles.
 
-SaladoChefe
-Representa a sala final. O mapa contem a area do chefe e utiliza a legenda
-pratica P, E, #, ., M, T, C e B.
+Mapas
+Painel de selecao dos mapas disponiveis.
+
+PainelPartida
+Interface da partida: exibe o mapa, informacoes do jogador, eventos recentes e
+controles de movimentacao e uso de itens.
+
+PainelInfoJogador
+Exibe e atualiza vida, pontuacao e inventario do jogador.
+
+Ranking
+Painel relacionado a exibicao do ranking.
+
+ControlePartida
+Controla o mapa ativo e aplica as regras de movimentacao, combate, tesouros,
+armadilhas, itens, turnos dos monstros, desfazer movimento e encerramento.
+
+Piso01 e SaladoChefe
+Fornecem os mapas do primeiro piso e da sala do chefe, respectivamente, como
+matrizes de caracteres.
 
 Criatura
-Classe abstrata que guarda os dados comuns das criaturas: sprite, armadilha,
-vida, dano e posicao X/Y.
+Classe base abstrata para entidades com atributos comuns, como vida, dano e
+posicao.
 
 Jogador
-Especializa Criatura e implementa movimentos nas direcoes W, S, A e D.
-Cada movimento so permite avancar para uma posicao representada por '.'.
+Representa o personagem controlado pelo jogador, incluindo movimentacao, vida
+e pontuacao.
+
+Monstro
+Representa os inimigos do mapa e seus atributos de combate.
 
 Bloco
-Representa uma celula do mapa e seus estados, como atravessavel, parede,
-cavavel, visivel e armadilha.
+Representa um bloco do mapa e propriedades como parede, passagem, visibilidade
+e armadilha.
 
-Deque
-Fila dupla duplamente encadeada com operacoes addFirst, addLast, removeFirst,
-removeLast, peekFirst, peekLast, isEmpty e size.
+Deque, Fila, Pilha e ListaEncadeada
+Estruturas de dados utilizadas para organizar nos, turnos de monstros,
+movimentos e itens do inventario.
 
-Node
-No utilizado pelo Deque. Guarda um valor inteiro e referencias para o no
-anterior e para o proximo no.
+HistoricoEventos
+Registra e apresenta os eventos ocorridos durante a partida.
+
+Item, Movimento, Node, NoItem, NoMonstro e NoMovimento
+Classes de dados e nos auxiliares usados pelas estruturas do jogo.
 
 
 5. LEGENDA DOS MAPAS
@@ -139,14 +167,14 @@ C = armadilha
 B = chefe
 
 
-6. IMAGENS DO PROJETO
----------------------
+6. IMAGENS
+----------
 
-piso.png
-Imagem base do piso usada como referencia visual.
+TelaFundo.jpg
+Imagem de fundo da interface.
 
-piso01.png
-Representacao visual do primeiro piso da masmorra.
+nome.png e tituloMapa.png
+Elementos graficos usados nas telas e na selecao de mapas.
 
-saladochefe.png
-Representacao visual da sala do chefe.
+piso.png, piso01.png e saladochefe.png
+Imagens associadas ao piso e aos mapas da masmorra.

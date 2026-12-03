@@ -9,12 +9,12 @@ import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.KeyStroke;
-import javax.swing.JLabel;
 
 public class PainelPartida extends JPanel {
     private final ControlePartida controle;
@@ -48,11 +48,25 @@ public class PainelPartida extends JPanel {
         JButton pocao = new JButton("Usar poção (I)");
         JButton espada = new JButton("Equipar espada");
         JButton verHistorico = new JButton("Histórico completo");
-        desfazer.addActionListener(e -> { controle.desfazerMovimento(); atualizar(); });
-        pocao.addActionListener(e -> { controle.usarPocao(); atualizar(); });
-        espada.addActionListener(e -> { controle.usarEspada(); atualizar(); });
-        verHistorico.addActionListener(e -> JOptionPane.showMessageDialog(this, controle.getHistoricoEventos().listarCronologico(), "Histórico da partida", JOptionPane.INFORMATION_MESSAGE));
-        botoes.add(desfazer); botoes.add(pocao); botoes.add(espada); botoes.add(verHistorico);
+        desfazer.addActionListener(e -> {
+            controle.desfazerMovimento();
+            atualizar();
+        });
+        pocao.addActionListener(e -> {
+            controle.usarPocao();
+            atualizar();
+        });
+        espada.addActionListener(e -> {
+            controle.usarEspada();
+            atualizar();
+        });
+        verHistorico.addActionListener(
+                e -> JOptionPane.showMessageDialog(this, controle.getHistoricoEventos().listarCronologico(),
+                        "Histórico da partida", JOptionPane.INFORMATION_MESSAGE));
+        botoes.add(desfazer);
+        botoes.add(pocao);
+        botoes.add(espada);
+        botoes.add(verHistorico);
         lateral.add(botoes, BorderLayout.SOUTH);
         lateral.setPreferredSize(new Dimension(300, 600));
         add(lateral, BorderLayout.EAST);
@@ -66,20 +80,50 @@ public class PainelPartida extends JPanel {
     }
 
     private void configurarTeclas() {
-        registrarTecla("W", 'W'); registrarTecla("UP", 'W');
-        registrarTecla("S", 'S'); registrarTecla("DOWN", 'S');
-        registrarTecla("A", 'A'); registrarTecla("LEFT", 'A');
-        registrarTecla("D", 'D'); registrarTecla("RIGHT", 'D');
+
+        registrarTecla("W", 'W');
+        registrarTecla("UP", 'W');
+        registrarTecla("S", 'S');
+        registrarTecla("DOWN", 'S');
+        registrarTecla("A", 'A');
+        registrarTecla("LEFT", 'A');
+        registrarTecla("D", 'D');
+        registrarTecla("RIGHT", 'D');
         getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('U'), "undo");
-        getActionMap().put("undo", new AbstractAction() { public void actionPerformed(ActionEvent e) { controle.desfazerMovimento(); atualizar(); } });
+        getActionMap().put("undo", new AbstractAction() {
+            public void actionPerformed(ActionEvent e) {
+                controle.desfazerMovimento();
+                atualizar();
+            }
+        });
         getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('I'), "item");
-        getActionMap().put("item", new AbstractAction() { public void actionPerformed(ActionEvent e) { controle.usarPocao(); atualizar(); } });
+        getActionMap().put("item", new AbstractAction() {
+            public void actionPerformed(ActionEvent e) {
+                controle.usarPocao();
+                atualizar();
+            }
+        });
     }
 
     private void registrarTecla(String tecla, char direcao) {
         getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(tecla), "mover" + tecla);
         getActionMap().put("mover" + tecla, new AbstractAction() {
-            public void actionPerformed(ActionEvent e) { controle.mover(direcao); atualizar(); }
+            public void actionPerformed(ActionEvent e) {
+                boolean moveu = controle.mover(direcao);
+
+                // --------- DEBUG MOV
+
+                System.out.println(
+                        "direcao=" + direcao
+                                + ", moveu=" + moveu
+                                + ", pos=(" + controle.getJogador().getPositionX()
+                                + ", " + controle.getJogador().getPositionY() + ")"
+                                + ", mensagem=" + controle.getUltimaMensagem());
+
+                // -----------
+                showTerminalMap(controle.getMapa());
+                atualizar();
+            }
         });
     }
 
@@ -102,22 +146,44 @@ public class PainelPartida extends JPanel {
                 controle.getJogador().getPontos(), controle.getInventario().exibirInventario());
         mensagem.setText(controle.getUltimaMensagem() + "   |   WASD/setas: mover | U: desfazer | I: poção");
         eventos.setText(controle.getHistoricoEventos().listarRecentes(8));
-        grade.revalidate(); grade.repaint();
+        grade.revalidate();
+        grade.repaint();
         if (controle.isFinalizada() && !dialogoFinalExibido) {
             dialogoFinalExibido = true;
             String resultado = controle.isVenceu() ? "Você venceu!" : "Fim de jogo: você foi derrotado.";
-            JOptionPane.showMessageDialog(this, resultado + "\n" + controle.getResumo(), "Partida encerrada", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, resultado + "\n" + controle.getResumo(), "Partida encerrada",
+                    JOptionPane.INFORMATION_MESSAGE);
         }
+
     }
 
     private Color corTexto(char c) {
         switch (c) {
-            case 'P': return Color.CYAN;
-            case 'M': case 'B': return Color.RED;
-            case 'T': return Color.YELLOW;
-            case 'C': return Color.ORANGE;
-            case 'E': return Color.GREEN;
-            default: return new Color(210, 210, 210);
+            case 'P':
+                return Color.CYAN;
+            case 'M':
+            case 'B':
+                return Color.RED;
+            case 'T':
+                return Color.YELLOW;
+            case 'C':
+                return Color.ORANGE;
+            case 'E':
+                return Color.GREEN;
+            default:
+                return new Color(210, 210, 210);
         }
+    }
+
+    public void showTerminalMap(char[][] mapa) {
+        System.out.println("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv");
+        for (int i = 0; i < mapa.length; i++) {
+            System.out.println();
+            for (int j = 0; j < mapa[i].length; j++) {
+                System.out.print(mapa[i][j]);
+
+            }
+        }
+
     }
 }
