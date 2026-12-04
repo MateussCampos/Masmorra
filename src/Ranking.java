@@ -2,10 +2,10 @@ import java.awt.CardLayout;
 
 import javax.swing.JPanel;
 
-public class Ranking extends JPanel {
-
+public class Ranking {
     private int[] pontuacoes = new int[100];
     private int quantidade = 0;
+    private boolean crescente = false;
 
     public void adicionar(int pontuacao) {
         if (quantidade < pontuacoes.length) {
@@ -15,6 +15,7 @@ public class Ranking extends JPanel {
     }
 
     public void ordenar(int ordem, boolean crescente) {
+        this.crescente = crescente;
         int[] copia = new int[quantidade];
         for (int i = 0; i < quantidade; i++) {
             copia[i] = pontuacoes[i];
@@ -27,7 +28,7 @@ public class Ranking extends JPanel {
         }
 
         if (!crescente) {
-            Ordenacao.inverter(copia);
+            Ordenacao.BubbleSort(copia);
         }
 
         for (int i = 0; i < quantidade; i++) {
@@ -47,7 +48,7 @@ public class Ranking extends JPanel {
 
             if (pontuacoes[meio] == valor) {
                 return meio;
-            } else if (pontuacoes[meio] < valor) {
+            } else if (crescente ? pontuacoes[meio] < valor : pontuacoes[meio] > valor) {
                 inicio = meio + 1;
             } else {
                 fim = meio - 1;
