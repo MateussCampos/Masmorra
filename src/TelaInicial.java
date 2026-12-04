@@ -91,6 +91,9 @@ public class TelaInicial extends JPanel {
 
         btnSair.addActionListener(e -> System.exit(0));
         btnPartida.addActionListener(e-> jogo.mostrarSelecaoMapa());
+        btnRanking.addActionListener(e->{
+            new TelaRanking(jogo).setVisible(true);
+        })
     }
 
     public void personalizarBotao(JButton botao) {

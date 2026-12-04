@@ -1,4 +1,4 @@
-package components.entidades.mobs;
+package Components.entidades.mobs;
 
 public class Monstro extends Criatura {
     private final String nome;

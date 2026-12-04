@@ -1,4 +1,4 @@
-package components.entidades.blocos;
+package Components.entidades.blocos;
 
 import javax.swing.ImageIcon;
 

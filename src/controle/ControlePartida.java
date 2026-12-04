@@ -1,9 +1,9 @@
 package controle;
 
-import components.entidades.mobs.Jogador;
-import components.entidades.mobs.Monstro;
-import components.masmorra.Piso01;
-import components.masmorra.SaladoChefe;
+import Components.entidades.mobs.Jogador;
+import Components.entidades.mobs.Monstro;
+import Components.Masmorra.Piso01;
+import Components.Masmorra.SaladoChefe;
 import estruturas.Fila;
 import estruturas.HistoricoEventos;
 import estruturas.Item;
