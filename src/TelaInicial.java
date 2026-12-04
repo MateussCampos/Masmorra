@@ -1,12 +1,4 @@
 
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -15,6 +7,13 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridBagLayout;
 import java.awt.Image;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 public class TelaInicial extends JPanel {
 
@@ -92,8 +91,8 @@ public class TelaInicial extends JPanel {
         btnSair.addActionListener(e -> System.exit(0));
         btnPartida.addActionListener(e-> jogo.mostrarSelecaoMapa());
         btnRanking.addActionListener(e->{
-            new TelaRanking(jogo).setVisible(true);
-        })
+           // new TelaRanking(jogo).setVisible(true);
+        });
     }
 
     public void personalizarBotao(JButton botao) {
