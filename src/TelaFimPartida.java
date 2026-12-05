@@ -251,9 +251,9 @@ public class TelaFimPartida extends JPanel {
 
     private void atualizarRanking() {
         StringBuilder sb = new StringBuilder();
-        int[] p = ranking.getPontuacoes();
+        Partida[] p = ranking.getPartidas();
         for (int i = 0; i < ranking.getQuantidade(); i++) {
-            sb.append(String.format("%2dº   %6d pts%n", i + 1, p[i]));
+            sb.append(String.format("%2dº %-10s %6d pts%n", i + 1, p[i].getNome(), p[i].getPontuacao()));
         }
         areaRanking.setText(sb.length() == 0 ? "Nenhuma partida ainda." : sb.toString());
 

@@ -3,6 +3,7 @@ import java.awt.CardLayout;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controle.ControlePartida;
 
@@ -15,6 +16,7 @@ public class Jogo extends JFrame {
     private int mapaAtual;
     private long inicio;
     private TelaFimPartida telaFim;
+    private String nomeJogador = "Explorador";
 
     private final JPanel telaJogo = new JPanel(new BorderLayout());
 
@@ -49,6 +51,10 @@ public class Jogo extends JFrame {
 
     // Exibe a seleção de mapas
     public void mostrarSelecaoMapa() {
+        String nome = JOptionPane.showInputDialog(this, "Nome do explorador:");
+        if (nome != null && !nome.trim().isEmpty()) {
+            nomeJogador = nome.trim();
+        }
         cardLayout.show(painelCards, "mapas");
     }
 
@@ -56,9 +62,9 @@ public class Jogo extends JFrame {
     public void iniciarPartida(int numeroMapa) {
 
         // ve o mapa e calcula quando inicia o jogo
-        mapaAtual = numeroMapa; 
+        mapaAtual = numeroMapa;
         inicio = System.currentTimeMillis();
-        
+
         // Limpa o conteúdo da partida anterior
         telaJogo.removeAll();
 
@@ -78,10 +84,7 @@ public class Jogo extends JFrame {
 
         // Exibe a tela do jogo
         cardLayout.show(painelCards, "jogo");
-    }
-
-    public void mostrarRanking() {
-        cardLayout.show(painelCards, "fim");
+        telaJogo.requestFocusInWindow();
     }
 
     public void mostrarFim(boolean venceu, int vida, int monstros, int pontuacao) {
@@ -90,14 +93,13 @@ public class Jogo extends JFrame {
     }
 
     public void finalizarPartida(ControlePartida c) {
-        int vida = c.getJogador().getVida();
-        int monstros = c.getJogador().getMonstrosDerrotados();
-        int tempo = (int) ((System.currentTimeMillis() - inicio) / 1000);
+        int tempo = (int) ((System.currentTimeMillis() - inicio)/1000);
 
-        int pontuacao = Math.max(0, c.getJogador().getPontos() - tempo);
+        Partida p = new Partida(nomeJogador, mapaAtual, c.isVenceu(), 
+            0, c.getJogador().getMonstrosDerrotados(), tempo, c.getJogador().getVida(), 0);
 
-        ranking.adicionar(pontuacao);
-        ranking.ordenar(1, false);
-        mostrarFim(c.isVenceu(), vida, monstros, pontuacao);
+            ranking.adicionar(p);
+            ranking.ordenar(1, false);
+            mostrarFim(c.isVenceu(), p.getVida(), p.getMonstros(), p.getPontuacao());
     }
 }
