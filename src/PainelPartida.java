@@ -113,14 +113,15 @@ public class PainelPartida extends JPanel {
 
                 // --------- DEBUG MOV
 
-                System.out.println(
-                        "direcao=" + direcao
-                                + ", moveu=" + moveu
-                                + ", pos=(" + controle.getJogador().getPositionX()
-                                + ", " + controle.getJogador().getPositionY() + ")"
-                                + ", mensagem=" + controle.getUltimaMensagem());
+                // System.out.println(
+                //         "direcao=" + direcao
+                //                 + ", moveu=" + moveu
+                //                 + ", pos=(" + controle.getJogador().getPositionX()
+                //                 + ", " + controle.getJogador().getPositionY() + ")"
+                //                 + ", mensagem=" + controle.getUltimaMensagem());
 
                 // -----------
+               
                 showTerminalMap(controle.getMapa());
                 atualizar();
             }
@@ -176,7 +177,7 @@ public class PainelPartida extends JPanel {
     }
 
     public void showTerminalMap(char[][] mapa) {
-        System.out.println("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv");
+        System.out.println("\nvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv");
         for (int i = 0; i < mapa.length; i++) {
             System.out.println();
             for (int j = 0; j < mapa[i].length; j++) {
@@ -186,4 +187,8 @@ public class PainelPartida extends JPanel {
         }
 
     }
+
+ 
+
+    
 }

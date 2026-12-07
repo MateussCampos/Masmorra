@@ -5,8 +5,8 @@ public class Jogador extends Criatura {
     private int pontos;
     private int monstrosDerrotados;
 
-    public Jogador() {
-        super(null, false, 100, 1, 0, 0);
+    public \Jogador() {
+        super(null, false, 100, 50, 0, 0);
     }
 
     public void receberDano(int dano) {
@@ -106,5 +106,7 @@ public class Jogador extends Criatura {
         }
         return false;
     }
+
+    
 
 }

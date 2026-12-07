@@ -1,15 +1,16 @@
 package controle;
 
-import Components.entidades.mobs.Jogador;
-import Components.entidades.mobs.Monstro;
 import Components.Masmorra.Piso01;
 import Components.Masmorra.SaladoChefe;
+import Components.entidades.mobs.Jogador;
+import Components.entidades.mobs.Monstro;
 import estruturas.Fila;
 import estruturas.HistoricoEventos;
 import estruturas.Item;
 import estruturas.ListaEncadeada;
 import estruturas.Movimento;
 import estruturas.Pilha;
+import estruturas.Recursao;
 
 public class ControlePartida {
     private final char[][] mapa;
@@ -34,6 +35,9 @@ public class ControlePartida {
         localizarJogadorEMonstros();
         registrar("A expedição começou.");
         ultimaMensagem = "Use W, A, S, D ou as setas para explorar.";
+        int temp[]= Recursao.explorarMasmorra(mapa, jogador.getPositionX(),jogador.getPositionY());
+        registrar(temp[0]==1?"Existe uma saida disponível":"Não existem saidas disponiveis");
+        registrar("O número de posições alcançaveis neste nivel é :" + temp[1]);
     }
 
     private void localizarJogadorEMonstros() {
@@ -51,7 +55,8 @@ public class ControlePartida {
                         // No mapa do chefe, o desenho 2x2 representa um único inimigo grande.
                         for (int dy = 0; dy < 2 && y + dy < mapa.length; dy++) {
                             for (int dx = 0; dx < 2 && x + dx < mapa[y + dy].length; dx++) {
-                                if (mapa[y + dy][x + dx] == 'B') monstros[y + dy][x + dx] = monstro;
+                                if (mapa[y + dy][x + dx] == 'B')
+                                    monstros[y + dy][x + dx] = monstro;
                             }
                         }
                     }
@@ -62,21 +67,39 @@ public class ControlePartida {
     }
 
     public boolean mover(char direcao) {
-        if (finalizada || !jogador.estaVivo()) return false;
+        if (finalizada || !jogador.estaVivo())
+            return false;
         int novoX = jogador.getPositionX();
         int novoY = jogador.getPositionY();
         switch (Character.toUpperCase(direcao)) {
-            case 'W': case '8': novoY--; break;
-            case 'S': case '2': novoY++; break;
-            case 'A': case '4': novoX--; break;
-            case 'D': case '6': novoX++; break;
-            default: return false;
+            case 'W':
+            case '8':
+                novoY--;
+                break;
+            case 'S':
+            case '2':
+                novoY++;
+                break;
+            case 'A':
+            case '4':
+                novoX--;
+                break;
+            case 'D':
+            case '6':
+                novoX++;
+                break;
+            default:
+                return false;
         }
         if (!jogador.dentroDoMapa(mapa, novoX, novoY)) {
-            ultimaMensagem = "Você não pode sair dos limites da masmorra."; return false;
+            ultimaMensagem = "Você não pode sair dos limites da masmorra.";
+            return false;
         }
         char destino = mapa[novoY][novoX];
-        if (destino == '#') { ultimaMensagem = "Há uma parede nesse caminho."; return false; }
+        if (destino == '#') {
+            ultimaMensagem = "Há uma parede nesse caminho.";
+            return false;
+        }
 
         if (destino == 'M' || destino == 'B') {
             Monstro monstro = monstros[novoY][novoX];
@@ -85,36 +108,48 @@ public class ControlePartida {
                 historicoMovimentos.push(new Movimento(jogador.getPositionX(), jogador.getPositionY()));
                 mapa[novoY][novoX] = 'P';
                 mapa[jogador.getPositionY()][jogador.getPositionX()] = '.';
-                jogador.setPositionX(novoX); jogador.setPositionY(novoY);
+                jogador.setPositionX(novoX);
+                jogador.setPositionY(novoY);
             }
             processarTurnoMonstro(monstro);
             verificarDerrota();
+
             return true;
         }
 
         historicoMovimentos.push(new Movimento(jogador.getPositionX(), jogador.getPositionY()));
         mapa[jogador.getPositionY()][jogador.getPositionX()] = '.';
         mapa[novoY][novoX] = 'P';
-        jogador.setPositionX(novoX); jogador.setPositionY(novoY);
+        jogador.setPositionX(novoX);
+        jogador.setPositionY(novoY);
 
-        if (destino == 'T') encontrarTesouro();
-        else if (destino == 'C') ativarArmadilha();
+        if (destino == 'T')
+            encontrarTesouro();
+        else if (destino == 'C')
+            ativarArmadilha();
         else if (destino == 'E') {
-            venceu = true; finalizada = true;
+            venceu = true;
+            finalizada = true;
             jogador.adicionarPontos(jogador.getVida() + 100);
             registrar("O jogador alcançou a saída e concluiu a expedição!");
             ultimaMensagem = "Vitória! Você escapou da masmorra.";
-        } else ultimaMensagem = "Você avançou pela masmorra.";
 
-        if (!finalizada) processarTurnoMonstro(null);
+            // next
+        } else
+            ultimaMensagem = "Você avançou pela masmorra.";
+
+        if (!finalizada)
+            processarTurnoMonstro(null);
         verificarDerrota();
         return true;
     }
 
     private void atacar(Monstro monstro) {
-        if (monstro == null || !monstro.estaVivo()) return;
+        if (monstro == null || !monstro.estaVivo())
+            return;
         monstro.receberDano(jogador.getDano());
-        registrar("Você atacou " + monstro.getNome() + " e causou " + jogador.getDano() + " de dano. Vida do monstro: " + monstro.getVida() + ".");
+        registrar("Você atacou " + monstro.getNome() + " e causou " + jogador.getDano() + " de dano. Vida do monstro: "
+                + monstro.getVida() + ".");
         if (!monstro.estaVivo()) {
             jogador.adicionarPontos(monstro.getPontosRecompensa());
             jogador.adicionarMonstroDerrotado();
@@ -122,7 +157,8 @@ public class ControlePartida {
             turnosMonstros.remover(monstro);
             registrar(monstro.getNome() + " foi derrotado. Você ganhou " + monstro.getPontosRecompensa() + " pontos.");
             ultimaMensagem = monstro.getNome() + " derrotado!";
-        } else ultimaMensagem = "Combate: " + monstro.getNome() + " ainda tem " + monstro.getVida() + " de vida.";
+        } else
+            ultimaMensagem = "Combate: " + monstro.getNome() + " ainda tem " + monstro.getVida() + " de vida.";
     }
 
     private void removerMonstroDoMapa(Monstro monstro) {
@@ -130,23 +166,28 @@ public class ControlePartida {
             for (int x = 0; x < monstros[y].length; x++) {
                 if (monstros[y][x] == monstro) {
                     monstros[y][x] = null;
-                    if (mapa[y][x] == 'M' || mapa[y][x] == 'B') mapa[y][x] = '.';
+                    if (mapa[y][x] == 'M' || mapa[y][x] == 'B')
+                        mapa[y][x] = '.';
                 }
             }
         }
     }
 
     private void processarTurnoMonstro(Monstro alvoDoJogador) {
-        if (turnosMonstros.isEmpty() || finalizada) return;
+        if (turnosMonstros.isEmpty() || finalizada)
+            return;
         int tentativas = turnosMonstros.size();
         while (tentativas-- > 0) {
             Monstro monstro = turnosMonstros.dequeue();
-            if (monstro == null || !monstro.estaVivo()) continue;
+            if (monstro == null || !monstro.estaVivo())
+                continue;
             turnosMonstros.enqueue(monstro);
-            int distancia = Math.abs(monstro.getPositionX() - jogador.getPositionX()) + Math.abs(monstro.getPositionY() - jogador.getPositionY());
+            int distancia = Math.abs(monstro.getPositionX() - jogador.getPositionX())
+                    + Math.abs(monstro.getPositionY() - jogador.getPositionY());
             if (distancia <= 1) {
                 jogador.receberDano(monstro.getDano());
-                registrar(monstro.getNome() + " atacou você e causou " + monstro.getDano() + " de dano. Vida: " + jogador.getVida() + ".");
+                registrar(monstro.getNome() + " atacou você e causou " + monstro.getDano() + " de dano. Vida: "
+                        + jogador.getVida() + ".");
                 ultimaMensagem = monstro.getNome() + " atacou! Você perdeu " + monstro.getDano() + " de vida.";
                 break; // Apenas um monstro age por turno do jogador.
             }
@@ -157,9 +198,12 @@ public class ControlePartida {
     private void encontrarTesouro() {
         int tipo = Math.floorMod(jogador.getPontos() + jogador.getMonstrosDerrotados(), 3);
         Item item;
-        if (tipo == 0) item = new Item("Poção de vida", "Cura", 15, 1, 25);
-        else if (tipo == 1) item = new Item("Espada antiga", "Ataque", 30, 1, 5);
-        else item = new Item("Cristal", "Tesouro", 40, 1, 0);
+        if (tipo == 0)
+            item = new Item("Poção de vida", "Cura", 15, 1, 25);
+        else if (tipo == 1)
+            item = new Item("Espada antiga", "Ataque", 30, 1, 5);
+        else
+            item = new Item("Cristal", "Tesouro", 40, 1, 0);
         inventario.adicionar(item);
         jogador.adicionarPontos(item.getValor());
         registrar("Você encontrou: " + item.getNome() + ".");
@@ -173,12 +217,17 @@ public class ControlePartida {
     }
 
     public boolean usarPocao() {
-        if (finalizada) return false;
+        if (finalizada)
+            return false;
         Item pocao = inventario.consultar("Poção de vida");
-        if (pocao == null || pocao.getQuantidade() <= 0) { ultimaMensagem = "Você não possui poção de vida."; return false; }
+        if (pocao == null || pocao.getQuantidade() <= 0) {
+            ultimaMensagem = "Você não possui poção de vida.";
+            return false;
+        }
         jogador.recuperarVida(pocao.getEfeito());
         pocao.setQuantidade(pocao.getQuantidade() - 1);
-        if (pocao.getQuantidade() == 0) inventario.remover(pocao.getNome());
+        if (pocao.getQuantidade() == 0)
+            inventario.remover(pocao.getNome());
         registrar("Você utilizou uma poção e recuperou até " + pocao.getEfeito() + " pontos de vida.");
         ultimaMensagem = "Poção utilizada.";
         processarTurnoMonstro(null);
@@ -187,7 +236,8 @@ public class ControlePartida {
     }
 
     public boolean usarEspada() {
-        if (finalizada) return false;
+        if (finalizada)
+            return false;
         Item espada = inventario.consultar("Espada antiga");
         if (espada == null || espada.getQuantidade() <= 0) {
             ultimaMensagem = "Você não possui uma espada antiga.";
@@ -195,17 +245,22 @@ public class ControlePartida {
         }
         jogador.setDano(jogador.getDano() + espada.getEfeito());
         espada.setQuantidade(espada.getQuantidade() - 1);
-        if (espada.getQuantidade() == 0) inventario.remover(espada.getNome());
+        if (espada.getQuantidade() == 0)
+            inventario.remover(espada.getNome());
         registrar("Você equipou a Espada antiga. Seu dano aumentou.");
         ultimaMensagem = "Espada equipada! Seu dano agora é " + jogador.getDano() + ".";
         return true;
     }
 
     public boolean desfazerMovimento() {
-        if (finalizada || historicoMovimentos.isEmpty()) { ultimaMensagem = "Não há movimento para desfazer."; return false; }
+        if (finalizada || historicoMovimentos.isEmpty()) {
+            ultimaMensagem = "Não há movimento para desfazer.";
+            return false;
+        }
         Movimento anterior = historicoMovimentos.pop();
         mapa[jogador.getPositionY()][jogador.getPositionX()] = '.';
-        jogador.setPositionX(anterior.getX()); jogador.setPositionY(anterior.getY());
+        jogador.setPositionX(anterior.getX());
+        jogador.setPositionY(anterior.getY());
         mapa[anterior.getY()][anterior.getX()] = 'P';
         registrar("O jogador desfez um movimento.");
         ultimaMensagem = "Você voltou para a posição anterior. Eventos e itens já ocorridos não são revertidos.";
@@ -214,20 +269,45 @@ public class ControlePartida {
 
     private void verificarDerrota() {
         if (!jogador.estaVivo() && !finalizada) {
-            finalizada = true; venceu = false;
+            finalizada = true;
+            venceu = false;
             registrar("Você perdeu todos os pontos de vida. Fim de jogo.");
             ultimaMensagem = "Derrota! Seus pontos de vida acabaram.";
         }
     }
-    private void registrar(String evento) { historicoEventos.registrar(evento); }
 
-    public char[][] getMapa() { return mapa; }
-    public Jogador getJogador() { return jogador; }
-    public ListaEncadeada getInventario() { return inventario; }
-    public HistoricoEventos getHistoricoEventos() { return historicoEventos; }
-    public boolean isFinalizada() { return finalizada; }
-    public boolean isVenceu() { return venceu; }
-    public String getUltimaMensagem() { return ultimaMensagem; }
+    private void registrar(String evento) {
+        historicoEventos.registrar(evento);
+    }
+
+    public char[][] getMapa() {
+        return mapa;
+    }
+
+    public Jogador getJogador() {
+        return jogador;
+    }
+
+    public ListaEncadeada getInventario() {
+        return inventario;
+    }
+
+    public HistoricoEventos getHistoricoEventos() {
+        return historicoEventos;
+    }
+
+    public boolean isFinalizada() {
+        return finalizada;
+    }
+
+    public boolean isVenceu() {
+        return venceu;
+    }
+
+    public String getUltimaMensagem() {
+        return ultimaMensagem;
+    }
+
     public String getResumo() {
         return "Vida: " + jogador.getVida() + "/" + jogador.getVidaMaxima() +
                 " | Pontos: " + jogador.getPontos() +
