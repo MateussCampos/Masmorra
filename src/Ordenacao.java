@@ -1,10 +1,10 @@
 public class Ordenacao {
 
-    public static void insertionSort(int[] vetor) {
+    public static void insertionSort(Partida[] vetor) {
         for (int i = 1; i < vetor.length; i++) {
-            int valor = vetor[i];
+            Partida valor = vetor[i];
             int j = i - 1;
-            while (j >= 0 && vetor[j] > valor) {
+            while (j >= 0 && vetor[j].getPontuacao() > valor.getPontuacao()) {
                 vetor[j + 1] = vetor[j];
                 j--;
             }
@@ -12,7 +12,7 @@ public class Ordenacao {
         }
     }
 
-    public static void mergeSort(int[] vetor, int inicio, int fim) {
+    public static void mergeSort(Partida[] vetor, int inicio, int fim) {
         if (inicio >= fim) {
             return;
         }
@@ -23,13 +23,13 @@ public class Ordenacao {
     }
 
     public static void intercalar(
-            int[] vetor, int inicio, int meio, int fim) {
-        int[] auxiliar = new int[vetor.length];
+            Partida[] vetor, int inicio, int meio, int fim) {
+        Partida[] auxiliar = new Partida[fim - inicio + 1];
         int i = inicio;
         int j = meio + 1;
-        int k = inicio;
+        int k =0;
         while (i <= meio && j <= fim) {
-            if (vetor[i] <= vetor[j]) {
+            if (vetor[i].getPontuacao() <= vetor[j].getPontuacao()) {
                 auxiliar[k] = vetor[i];
                 i++;
             } else {
@@ -49,15 +49,15 @@ public class Ordenacao {
             k++;
         }
         for (int p = inicio; p <= fim; p++) {
-            vetor[p] = auxiliar[p];
+            vetor[p] = auxiliar[p - inicio];
         }
     }
 
-    public static void inverter(int[] vetor) {
+    public static void bubbleSort(Partida[] vetor) {
         for (int i = 0; i < vetor.length - 1; i++) {
             for (int j = 0; j < vetor.length - 1 - i; j++) {
-                if (vetor[j] < vetor[j + 1]) {
-                    int aux = vetor[j];
+                if (vetor[j].getPontuacao() < vetor[j + 1].getPontuacao()) {
+                    Partida aux = vetor[j]; // era int, agora Partida
                     vetor[j] = vetor[j + 1];
                     vetor[j + 1] = aux;
                 }

@@ -16,6 +16,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.KeyStroke;
 
+
 public class PainelPartida extends JPanel {
     private final ControlePartida controle;
     private final PainelInfoJogador info = new PainelInfoJogador();
@@ -23,8 +24,10 @@ public class PainelPartida extends JPanel {
     private final JLabel mensagem = new JLabel(" ");
     private final JTextArea eventos = new JTextArea(8, 25);
     private boolean dialogoFinalExibido;
+    private final Jogo jogo;
 
-    public PainelPartida(int numeroMapa) {
+    public PainelPartida(int numeroMapa, Jogo jogo) {
+        this.jogo = jogo;
         controle = new ControlePartida(numeroMapa);
         setLayout(new BorderLayout(8, 8));
         setBackground(Color.BLACK);
@@ -32,9 +35,7 @@ public class PainelPartida extends JPanel {
 
         grade.setBackground(Color.BLACK);
         grade.setLayout(new GridLayout(controle.getMapa().length, controle.getMapa()[0].length, 1, 1));
-        JScrollPane mapaScroll = new JScrollPane(grade);
-        mapaScroll.setPreferredSize(new Dimension(850, 620));
-        add(mapaScroll, BorderLayout.CENTER);
+        add(grade, BorderLayout.CENTER);
 
         JPanel lateral = new JPanel(new BorderLayout(5, 5));
         lateral.setBackground(new Color(20, 20, 35));
@@ -151,9 +152,7 @@ public class PainelPartida extends JPanel {
         grade.repaint();
         if (controle.isFinalizada() && !dialogoFinalExibido) {
             dialogoFinalExibido = true;
-            String resultado = controle.isVenceu() ? "Você venceu!" : "Fim de jogo: você foi derrotado.";
-            JOptionPane.showMessageDialog(this, resultado + "\n" + controle.getResumo(), "Partida encerrada",
-                    JOptionPane.INFORMATION_MESSAGE);
+            jogo.finalizarPartida(controle);
         }
 
     }

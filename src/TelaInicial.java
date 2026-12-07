@@ -14,6 +14,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import java.awt.Font;
+import javax.swing.BorderFactory;
 
 public class TelaInicial extends JPanel {
 
@@ -21,7 +23,7 @@ public class TelaInicial extends JPanel {
     private Image titulo;
 
     private JButton btnPartida = new JButton("Nova Partida");
-    private JButton btnRanking = new JButton("Ranking");
+
     private JButton btnSair = new JButton("Sair");
 
     private JLabel lbtitulo;
@@ -61,16 +63,13 @@ public class TelaInicial extends JPanel {
         btnPartida.setMaximumSize(new Dimension(300, 60));
         btnPartida.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        btnRanking.setPreferredSize(new Dimension(300, 60));
-        btnRanking.setMaximumSize(new Dimension(300, 60));
-        btnRanking.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         btnSair.setPreferredSize(new Dimension(300, 60));
         btnSair.setMaximumSize(new Dimension(300, 60));
         btnSair.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         personalizarBotao(btnPartida);
-        personalizarBotao(btnRanking);
+    
         personalizarBotao(btnSair);
 
         menu.add(lbtitulo);
@@ -79,8 +78,7 @@ public class TelaInicial extends JPanel {
         menu.add(btnPartida);
         menu.add(Box.createVerticalStrut(30));
 
-        menu.add(btnRanking);
-        menu.add(Box.createVerticalStrut(30));
+
 
         menu.add(btnSair);
 
@@ -90,9 +88,7 @@ public class TelaInicial extends JPanel {
 
         btnSair.addActionListener(e -> System.exit(0));
         btnPartida.addActionListener(e-> jogo.mostrarSelecaoMapa());
-        btnRanking.addActionListener(e->{
-           // new TelaRanking(jogo).setVisible(true);
-        });
+        
     }
 
     public void personalizarBotao(JButton botao) {

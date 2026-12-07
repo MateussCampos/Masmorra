@@ -5,7 +5,7 @@ public class Jogador extends Criatura {
     private int pontos;
     private int monstrosDerrotados;
 
-    public \Jogador() {
+    public Jogador() {
         super(null, false, 100, 50, 0, 0);
     }
 

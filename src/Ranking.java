@@ -2,22 +2,23 @@ import java.awt.CardLayout;
 
 import javax.swing.JPanel;
 
-public class Ranking extends JPanel {
-
-    private int[] pontuacoes = new int[100];
+public class Ranking {
+    private Partida[] partidas = new Partida[100];
     private int quantidade = 0;
+    private boolean crescente = false;
 
-    public void adicionar(int pontuacao) {
-        if (quantidade < pontuacoes.length) {
-            pontuacoes[quantidade] = pontuacao;
+    public void adicionar(Partida partida) {
+        if (quantidade < partidas.length) {
+            partidas[quantidade] = partida;
             quantidade++;
         }
     }
 
     public void ordenar(int ordem, boolean crescente) {
-        int[] copia = new int[quantidade];
+        this.crescente = crescente;
+        Partida[] copia = new Partida[quantidade];
         for (int i = 0; i < quantidade; i++) {
-            copia[i] = pontuacoes[i];
+            copia[i] = partidas[i];
         }
 
         if (ordem == 1) {
@@ -27,16 +28,16 @@ public class Ranking extends JPanel {
         }
 
         if (!crescente) {
-            Ordenacao.inverter(copia);
+            Ordenacao.bubbleSort(copia);
         }
 
         for (int i = 0; i < quantidade; i++) {
-            pontuacoes[i] = copia[i];
+            partidas[i] = copia[i];
         }
 
     }
 
-    public int buscaBinaria(int valor) {
+    public int buscaBinaria(int pontuacao) {
 
         int inicio = 0;
         int fim = quantidade - 1;
@@ -45,11 +46,13 @@ public class Ranking extends JPanel {
 
             int meio = (inicio + fim) / 2;
 
-            if (pontuacoes[meio] == valor) {
+            int atual = partidas[meio].getPontuacao();
+            if(atual == pontuacao){
                 return meio;
-            } else if (pontuacoes[meio] < valor) {
-                inicio = meio + 1;
-            } else {
+            }
+            if(crescente ? atual < pontuacao : atual > pontuacao){
+                inicio = meio+1;
+            }else{
                 fim = meio - 1;
             }
         }
@@ -57,8 +60,8 @@ public class Ranking extends JPanel {
         return -1;
     }
 
-    public int[] getPontuacoes() {
-        return pontuacoes;
+    public Partida[] getPartidas(){
+        return partidas;
     }
 
     public int getQuantidade() {
