@@ -1,4 +1,4 @@
-package components.masmorra;
+package Components.Masmorra;
 
 public class Piso01 {
     private static final String[] LINHAS = {

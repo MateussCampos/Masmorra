@@ -1,4 +1,4 @@
-package components.entidades.mobs;
+package Components.entidades.mobs;
 
 public class Jogador extends Criatura {
     private int vidaMaxima = 100;
