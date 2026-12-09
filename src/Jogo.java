@@ -6,7 +6,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controle.ControlePartida;
-
+import controle.Partida;
 public class Jogo extends JFrame {
 
     CardLayout cardLayout = new CardLayout();
