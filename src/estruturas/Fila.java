@@ -1,6 +1,6 @@
 package estruturas;
 
-import Components.entidades.mobs.Monstro;
+import components.entidades.mobs.Monstro;
 
 public class Fila {
     private NoMonstro inicio, fim;
@@ -40,3 +40,4 @@ public class Fila {
         return removido;
     }
 }
+

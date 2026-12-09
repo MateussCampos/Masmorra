@@ -1,4 +1,4 @@
-package Components.Masmorra;
+package components.masmorra;
 
 public class SaladoChefe {
 

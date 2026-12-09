@@ -1,6 +1,6 @@
 package estruturas;
 
-import Components.entidades.mobs.Monstro;
+import components.entidades.mobs.Monstro;
 
 public class NoMonstro {
     Monstro monstro;

@@ -1,9 +1,9 @@
 package controle;
 
-import Components.Masmorra.Piso01;
-import Components.Masmorra.SaladoChefe;
-import Components.entidades.mobs.Jogador;
-import Components.entidades.mobs.Monstro;
+import components.masmorra.Piso01;
+import components.masmorra.SaladoChefe;
+import components.entidades.mobs.Jogador;
+import components.entidades.mobs.Monstro;
 import estruturas.Fila;
 import estruturas.HistoricoEventos;
 import estruturas.Item;
@@ -144,6 +144,7 @@ public class ControlePartida {
         return true;
     }
 
+
     private void atacar(Monstro monstro) {
         if (monstro == null || !monstro.estaVivo())
             return;
@@ -184,15 +185,43 @@ public class ControlePartida {
             turnosMonstros.enqueue(monstro);
             int distancia = Math.abs(monstro.getPositionX() - jogador.getPositionX())
                     + Math.abs(monstro.getPositionY() - jogador.getPositionY());
-            if (distancia <= 1) {
+
+            if (distancia == 1) {
                 jogador.receberDano(monstro.getDano());
-                registrar(monstro.getNome() + " atacou você e causou " + monstro.getDano() + " de dano. Vida: "
-                        + jogador.getVida() + ".");
-                ultimaMensagem = monstro.getNome() + " atacou! Você perdeu " + monstro.getDano() + " de vida.";
-                break; // Apenas um monstro age por turno do jogador.
+                registrar(monstro.getNome() + " atacou você e causou " + monstro.getDano()
+                        + " de dano. Vida: " + jogador.getVida() + ".");
+                ultimaMensagem = monstro.getNome() + " atacou! Você perdeu "
+                        + monstro.getDano() + " de vida.";
             }
-            // Monstros distantes aguardam sua próxima vez na fila circular.
         }
+        verificarDerrota();
+    }
+
+    public boolean atacarMonstroAdjacente() {
+        if (finalizada || !jogador.estaVivo())
+            return false;
+
+        int x = jogador.getPositionX();
+        int y = jogador.getPositionY();
+        int[][] direcoes = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+
+        for (int[] direcao : direcoes) {
+            int nx = x + direcao[0];
+            int ny = y + direcao[1];
+            if (!jogador.dentroDoMapa(mapa, nx, ny))
+                continue;
+
+            Monstro monstro = monstros[ny][nx];
+            if (monstro != null && monstro.estaVivo()) {
+                atacar(monstro);
+                processarTurnoMonstro(monstro);
+                verificarDerrota();
+                return true;
+            }
+        }
+
+        ultimaMensagem = "Não há monstros vivos em casas adjacentes.";
+        return false;
     }
 
     private void encontrarTesouro() {
@@ -222,6 +251,10 @@ public class ControlePartida {
         Item pocao = inventario.consultar("Poção de vida");
         if (pocao == null || pocao.getQuantidade() <= 0) {
             ultimaMensagem = "Você não possui poção de vida.";
+            return false;
+        }
+        if (jogador.getVida() >= jogador.getVidaMaxima()) {
+            ultimaMensagem = "Sua vida já está cheia. Guarde a poção para depois.";
             return false;
         }
         jogador.recuperarVida(pocao.getEfeito());

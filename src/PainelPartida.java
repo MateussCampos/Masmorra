@@ -104,6 +104,13 @@ public class PainelPartida extends JPanel {
                 atualizar();
             }
         });
+        getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("SPACE"), "atacar");
+        getActionMap().put("atacar", new AbstractAction() {
+            public void actionPerformed(ActionEvent e) {
+                controle.atacarMonstroAdjacente();
+                atualizar();
+            }
+        });
     }
 
     private void registrarTecla(String tecla, char direcao) {
@@ -146,7 +153,7 @@ public class PainelPartida extends JPanel {
         }
         info.atualizar(controle.getJogador().getVida(), controle.getJogador().getVidaMaxima(),
                 controle.getJogador().getPontos(), controle.getInventario().exibirInventario());
-        mensagem.setText(controle.getUltimaMensagem() + "   |   WASD/setas: mover | U: desfazer | I: poção");
+        mensagem.setText(controle.getUltimaMensagem() + "   |   WASD/setas: mover | U: desfazer | I: poção | Espaço: atacar");
         eventos.setText(controle.getHistoricoEventos().listarRecentes(8));
         grade.revalidate();
         grade.repaint();

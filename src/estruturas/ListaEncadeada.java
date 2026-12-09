@@ -33,6 +33,39 @@ public class ListaEncadeada {
         return false;
     }
 
+    /**
+     * Remove uma quantidade específica de um item.
+     * Se a quantidade restante chegar a zero, remove também o nó da lista.
+     */
+    public boolean remover(String nome, int quantidade) {
+        if (nome == null || quantidade <= 0)
+            return false;
+
+        NoItem atual = inicio;
+        NoItem anterior = null;
+        while (atual != null) {
+            if (atual.item.getNome().equalsIgnoreCase(nome)) {
+                if (atual.item.getQuantidade() < quantidade)
+                    return false;
+
+                int restante = atual.item.getQuantidade() - quantidade;
+                if (restante == 0) {
+                    if (anterior == null)
+                        inicio = atual.proximo;
+                    else
+                        anterior.proximo = atual.proximo;
+                    tamanho--;
+                } else {
+                    atual.item.setQuantidade(restante);
+                }
+                return true;
+            }
+            anterior = atual;
+            atual = atual.proximo;
+        }
+        return false;
+    }
+
     public Item consultar(String nome) {
         if (nome == null) return null;
         NoItem atual = inicio;

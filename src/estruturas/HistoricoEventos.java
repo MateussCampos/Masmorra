@@ -39,7 +39,6 @@ public class HistoricoEventos {
     }
 
     public String listarCronologico() {
-        // O deque não expõe os ponteiros; percorremos removendo e recolocando nós.
         if (eventos.isEmpty())
             return "Nenhum evento registrado.";
         StringBuilder resultado = new StringBuilder();
