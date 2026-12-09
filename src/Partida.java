@@ -1,4 +1,3 @@
-package controle;
 public class Partida {
     private String nome;
     private int mapa;

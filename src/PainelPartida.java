@@ -48,6 +48,7 @@ public class PainelPartida extends JPanel {
         JButton desfazer = new JButton("Desfazer movimento (U)");
         JButton pocao = new JButton("Usar poção (I)");
         JButton espada = new JButton("Equipar espada");
+        JButton atacar = new JButton("Atacar monstro (Espaço)");
         JButton verHistorico = new JButton("Histórico completo");
         desfazer.addActionListener(e -> {
             controle.desfazerMovimento();
@@ -61,12 +62,17 @@ public class PainelPartida extends JPanel {
             controle.usarEspada();
             atualizar();
         });
+        atacar.addActionListener(e -> {
+            controle.atacarMonstroAdjacente();
+            atualizar();
+        });
         verHistorico.addActionListener(
                 e -> JOptionPane.showMessageDialog(this, controle.getHistoricoEventos().listarCronologico(),
                         "Histórico da partida", JOptionPane.INFORMATION_MESSAGE));
         botoes.add(desfazer);
         botoes.add(pocao);
         botoes.add(espada);
+        botoes.add(atacar);
         botoes.add(verHistorico);
         lateral.add(botoes, BorderLayout.SOUTH);
         lateral.setPreferredSize(new Dimension(300, 600));

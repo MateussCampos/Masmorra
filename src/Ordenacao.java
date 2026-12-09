@@ -1,7 +1,3 @@
-
-
-package estruturas;
-import controle.Partida;
 public class Ordenacao {
 
     public static void insertionSort(Partida[] vetor) {
@@ -68,7 +64,5 @@ public class Ordenacao {
             }
         }
     }
-
-    
 
 }

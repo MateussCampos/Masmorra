@@ -144,7 +144,6 @@ public class ControlePartida {
         return true;
     }
 
-
     private void atacar(Monstro monstro) {
         if (monstro == null || !monstro.estaVivo())
             return;
@@ -177,15 +176,19 @@ public class ControlePartida {
     private void processarTurnoMonstro(Monstro alvoDoJogador) {
         if (turnosMonstros.isEmpty() || finalizada)
             return;
+
+        // A fila é circular: cada monstro vivo tem sua vez, sem perder a ordem.
         int tentativas = turnosMonstros.size();
-        while (tentativas-- > 0) {
+        while (tentativas-- > 0 && jogador.estaVivo()) {
             Monstro monstro = turnosMonstros.dequeue();
             if (monstro == null || !monstro.estaVivo())
                 continue;
+
             turnosMonstros.enqueue(monstro);
             int distancia = Math.abs(monstro.getPositionX() - jogador.getPositionX())
                     + Math.abs(monstro.getPositionY() - jogador.getPositionY());
 
+            // Monstros em casas adjacentes podem atacar neste turno.
             if (distancia == 1) {
                 jogador.receberDano(monstro.getDano());
                 registrar(monstro.getNome() + " atacou você e causou " + monstro.getDano()
@@ -197,6 +200,10 @@ public class ControlePartida {
         verificarDerrota();
     }
 
+    /**
+     * Ataca o primeiro monstro vivo que esteja em uma das quatro casas vizinhas.
+     * O ataque consome o turno do jogador, permitindo a resposta dos monstros.
+     */
     public boolean atacarMonstroAdjacente() {
         if (finalizada || !jogador.estaVivo())
             return false;

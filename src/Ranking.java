@@ -1,6 +1,6 @@
-import controle.Partida;
-import estruturas.AlgoritmosBusca;
-import estruturas.Ordenacao;
+import java.awt.CardLayout;
+
+import javax.swing.JPanel;
 
 public class Ranking {
     private Partida[] partidas = new Partida[100];
@@ -34,16 +34,37 @@ public class Ranking {
         for (int i = 0; i < quantidade; i++) {
             partidas[i] = copia[i];
         }
+
     }
 
     public int buscaBinaria(int pontuacao) {
-        return AlgoritmosBusca.buscaBinaria(partidas, quantidade, pontuacao, crescente);
+
+        int inicio = 0;
+        int fim = quantidade - 1;
+
+        while (inicio <= fim) {
+
+            int meio = (inicio + fim) / 2;
+
+            int atual = partidas[meio].getPontuacao();
+            if(atual == pontuacao){
+                return meio;
+            }
+            if(crescente ? atual < pontuacao : atual > pontuacao){
+                inicio = meio+1;
+            }else{
+                fim = meio - 1;
+            }
+        }
+
+        return -1;
     }
 
-    public int buscaSequencial(String nome) {
-        return AlgoritmosBusca.buscaSequencial(partidas, quantidade, nome);
+    public Partida[] getPartidas(){
+        return partidas;
     }
 
-    public Partida[] getPartidas() { return partidas; }
-    public int getQuantidade() { return quantidade; }
+    public int getQuantidade() {
+        return quantidade;
+    }
 }
