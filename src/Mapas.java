@@ -50,14 +50,11 @@ public class Mapas extends JPanel {
         mapas.setOpaque(false);
         mapas.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        // ====== COLOCAR IMAGEM DO MAPA 1
         JPanel mapa1 = new JPanel(new BorderLayout(10, 10));
         personalizar(mapa1);
-        mapa1.setPreferredSize(new Dimension(300, 350));
+        mapa1.setPreferredSize(new Dimension(360, 420));
 
-        JLabel img1 = new JLabel("COLOCAR IMAGEM DO MAPA 1", SwingConstants.CENTER);
-        img1.setFont(new Font("Monospaced", Font.BOLD, 20));
-        img1.setForeground(new Color(255, 235, 150));
+        JLabel img1 = criarMiniatura("/imgs/mapa1.png");
 
         JButton btnMapa1 = new JButton("MAPA 1");
         personalizar(btnMapa1);
@@ -67,14 +64,11 @@ public class Mapas extends JPanel {
         mapa1.add(img1, BorderLayout.CENTER);
         mapa1.add(btnMapa1, BorderLayout.SOUTH);
 
-        // ====== COLOCAR IMAGEM DO MAPA 2
         JPanel mapa2 = new JPanel(new BorderLayout(10, 10));
         personalizar(mapa2);
-        mapa2.setPreferredSize(new Dimension(300, 350));
+        mapa2.setPreferredSize(new Dimension(360, 420));
 
-        JLabel img2 = new JLabel("COLOCAR IMAGEM DO MAPA 2", SwingConstants.CENTER);
-        img2.setFont(new Font("Monospaced", Font.BOLD, 20));
-        img2.setForeground(new Color(255, 235, 150));
+        JLabel img2 = criarMiniatura("/imgs/mapa2.png");
 
         JButton btnMapa2 = new JButton("MAPA 2");
         personalizar(btnMapa2);
@@ -103,8 +97,8 @@ public class Mapas extends JPanel {
         add(painel, BorderLayout.CENTER);
 
         voltar.addActionListener(e -> jogo.mostrarTelaInicial());
-        btnMapa1.addActionListener(e->jogo.iniciarPartida(1));
-        btnMapa2.addActionListener(e->jogo.iniciarPartida(2));
+        btnMapa1.addActionListener(e -> jogo.iniciarPartida(1));
+        btnMapa2.addActionListener(e -> jogo.iniciarPartida(2));
     }
 
     public void personalizar(JComponent c) {
@@ -112,5 +106,11 @@ public class Mapas extends JPanel {
         c.setForeground(new Color(255, 235, 150));
         c.setBackground(new Color(12, 20, 65));
         c.setBorder(BorderFactory.createLineBorder(new Color(60, 180, 255), 2));
+    }
+
+    public JLabel criarMiniatura(String caminho) {
+        Image img = new ImageIcon(getClass().getResource(caminho)).getImage();
+        Image menor = img.getScaledInstance(320, 320, Image.SCALE_SMOOTH);
+        return new JLabel(new ImageIcon(menor), SwingConstants.CENTER);
     }
 }
