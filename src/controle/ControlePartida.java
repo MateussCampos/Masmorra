@@ -35,9 +35,9 @@ public class ControlePartida {
         localizarJogadorEMonstros();
         registrar("A expedição começou.");
         ultimaMensagem = "Use W, A, S, D ou as setas para explorar.";
-        int temp[]= Recursao.explorarMasmorra(mapa, jogador.getPositionX(),jogador.getPositionY());
-        registrar(temp[0]==1?"Existe uma saida disponível":"Não existem saidas disponiveis");
-        registrar("O número de posições alcançaveis neste nivel é :" + temp[1]);
+        int msg[]= Recursao.explorarMasmorra(mapa, jogador.getPositionX(),jogador.getPositionY());
+        registrar(msg[0]==1?"Existe uma saida disponível":"Não existem saidas disponiveis");
+        registrar("O número de posições alcançaveis neste nivel é :" + msg[1]);
     }
 
     private void localizarJogadorEMonstros() {
